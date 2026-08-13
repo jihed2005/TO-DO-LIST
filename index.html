@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive To-Do List built by Jihed Benmahmoud">
+  <title>DayFlow — My Tasks</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="app">
+      <header class="hero">
+        <div class="hero-copy">
+          <span class="brand-badge">DAYFLOW</span>
+          <h1>Plan less.<br>Do more.</h1>
+          <p id="greeting">A simple place to keep your day under control.</p>
+        </div>
+
+        <div class="today-card">
+          <span id="monthName">AUG</span>
+          <strong id="dayNumber">13</strong>
+          <small>TODAY</small>
+        </div>
+      </header>
+
+      <section class="overview">
+        <div class="overview-main">
+          <span class="section-kicker">TODAY'S PROGRESS</span>
+          <div class="overview-row">
+            <strong id="progressText">0%</strong>
+            <span id="remainingText">No tasks yet</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+        </div>
+
+        <div class="stat-box">
+          <span>Done today</span>
+          <strong id="doneCount">0</strong>
+        </div>
+
+        <div class="stat-box">
+          <span>Left</span>
+          <strong id="leftCount">0</strong>
+        </div>
+      </section>
+
+      <section class="composer">
+        <div class="composer-title">
+          <div>
+            <span class="section-kicker">NEW TASK</span>
+            <h2>What needs your attention?</h2>
+          </div>
+          <span id="charCount">0/120</span>
+        </div>
+
+        <form id="taskForm">
+          <input
+            id="taskInput"
+            class="task-input"
+            maxlength="120"
+            placeholder="e.g. Review JavaScript lesson"
+            autocomplete="off"
+          >
+
+          <div class="form-row">
+            <div class="field">
+              <label for="priorityInput">Priority</label>
+              <select id="priorityInput">
+                <option value="low">Low priority</option>
+                <option value="medium" selected>Medium priority</option>
+                <option value="high">High priority</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="dateInput">Due date</label>
+              <input id="dateInput" type="date">
+            </div>
+
+            <button class="add-btn" type="submit">
+              <span class="add-icon">＋</span>
+              <span id="submitText">Create task</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="task-panel">
+        <div class="task-panel-head">
+          <div>
+            <span class="section-kicker">YOUR TASKS</span>
+            <h2>Stay on track</h2>
+          </div>
+
+          <button id="clearCompleted" class="text-btn" type="button">
+            Clear completed
+          </button>
+        </div>
+
+        <div class="filters">
+          <button class="filter active" data-filter="current" type="button">Current</button>
+          <button class="filter" data-filter="active" type="button">To do</button>
+          <button class="filter" data-filter="today" type="button">Done today</button>
+          <button class="filter" data-filter="completed" type="button">All completed</button>
+        </div>
+
+        <div id="emptyState" class="empty">
+          <div class="empty-illustration">
+            <span>✓</span>
+          </div>
+          <h3>Nothing here yet</h3>
+          <p>Create a task above and start moving.</p>
+        </div>
+
+        <ul id="taskList" class="task-list"></ul>
+      </section>
+
+      <footer>
+        <p>Built By <strong>Jihed Benmahmoud</strong></p>
+      </footer>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <div id="modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-symbol">×</div>
+      <h2>Delete this task?</h2>
+      <p>You won’t be able to restore it afterwards.</p>
+      <div class="modal-actions">
+        <button id="cancelDelete" class="cancel-btn" type="button">Keep task</button>
+        <button id="confirmDelete" class="delete-btn" type="button">Delete task</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
